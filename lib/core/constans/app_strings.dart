@@ -1,6 +1,7 @@
 class AppStrings {
   static const String appName = 'AI Chat Bot';
   static const String inputHint = 'Type a message...';
+  static const String imageGenInputHint = 'Describe an image...';
   static const String emptyChat =
       'Start a conversation!\nSend a message below.';
 
@@ -9,10 +10,16 @@ class AppStrings {
   static const String errorTimeout = 'Request timed out. Please try again.';
   static const String errorGeneral = 'Something went wrong. Please try again.';
 
-  // API credentials
+  // Chat API
   static const String apiKey = 'sk-LvqSBOf80jxFCYNvf6vPpQ';
   static const String baseUrl = 'https://api.durjoyai.com';
   static const String model = 'durjoy-kotha-1';
   static const String systemPrompt =
       'You are a helpful and friendly AI assistant.';
+
+  // Image Generation API
+  static const String imageGenApiKey =
+      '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';
+  static const String imageGenBaseUrl = 'https://openrouter.ai/api/v1';
+  static const String imageGenModel = 'google/gemini-2.5-flash-image';
 }

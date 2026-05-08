@@ -1,6 +1,7 @@
-import 'package:chat_ai_agent/presentation/provider/chat_provider.dart';
-import 'package:chat_ai_agent/presentation/screen/splash_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:chat_ai_agent/presentation/provider/chat_provider.dart';
+import 'package:chat_ai_agent/presentation/provider/image_gen_provider.dart';
+import 'package:chat_ai_agent/presentation/screen/splash_screen.dart';
 import 'package:provider/provider.dart';
 
 void main() {
@@ -10,16 +11,17 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (context) => ChatProvider(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => ChatProvider()),
+        ChangeNotifierProvider(create: (_) => ImageGenProvider()),
+      ],
       child: MaterialApp(
-        title: 'Flutter Demo',
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-        home: SplashScreen(),
+        title: 'AI Chat Bot',
+        theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple)),
+        home: const SplashScreen(),
       ),
     );
   }

@@ -8,11 +8,15 @@ import '../../core/constans/app_strings.dart';
 class ChatInputField extends StatefulWidget {
   final void Function(String text) onSend;
   final bool isLoading;
+  final String? hintText;
+  final IconData? sendIcon;
 
   const ChatInputField({
     super.key,
     required this.onSend,
     required this.isLoading,
+    this.hintText,
+    this.sendIcon,
   });
 
   @override

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:chat_ai_agent/presentation/screen/main_screen.dart';
 import '../../core/constans/app_colors.dart';
 import '../../core/constans/app_strings.dart';
 import 'chat_screen.dart';
@@ -18,7 +19,6 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     _animationController = AnimationController(
       vsync: this,
@@ -30,10 +30,11 @@ class _SplashScreenState extends State<SplashScreen>
 
     _animationController.forward();
 
-    Future.delayed(Duration(seconds: 2), () {
+    Future.delayed(const Duration(seconds: 2), () {
+      if (!mounted) return;
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => ChatScreen()),
+        MaterialPageRoute(builder: (_) =>const MainScreen()),
       );
     });
   }
